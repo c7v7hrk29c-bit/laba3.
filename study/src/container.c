@@ -21,7 +21,11 @@ void init(Container *list)
         .last = last,
         .insert = insert,
         .push_front = push_front,
-        .push_back = push_back
+        .push_back = push_back,
+        .erase = erase,
+        .pop_front = pop_front,
+        .pop_back = pop_back,
+        .clear = clear
     };
 }
 
@@ -133,4 +137,60 @@ int push_front(Container *list, House value)
 int push_back(Container *list, House value)
 {
     return insert(list, list->size, value);
+}
+static void remove_block(Container *list, Block *current_block)
+{
+    if (current_block->previous_block)
+        current_block->previous_block->next_block =
+            current_block->next_block;
+    else
+        list->first = current_block->next_block;
+
+    if (current_block->next_block)
+        current_block->next_block->previous_block =
+            current_block->previous_block;
+    else
+        list->last = current_block->previous_block;
+
+    free(current_block);
+}
+
+int erase(Container *list, size_t index)
+{
+    Block *current_block = locate(list, &index);
+
+    if (!current_block) {
+        fprintf(stderr, "Нет элемента для удаления.\n");
+        return 1;
+    }
+
+    --current_block->used;
+    --list->size;
+
+    memmove(current_block->data + index,
+            current_block->data + index + 1,
+            (current_block->used - index) * sizeof(House));
+
+    if (!current_block->used)
+        remove_block(list, current_block);
+
+    return 0;
+}
+
+int pop_front(Container *list)
+{
+    return erase(list, 0);
+}
+
+int pop_back(Container *list)
+{
+    return erase(list, list->size ? list->size - 1 : 0);
+}
+
+void clear(Container *list)
+{
+    while (list->first)
+        remove_block(list, list->first);
+
+    init(list);
 }

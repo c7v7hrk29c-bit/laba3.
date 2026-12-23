@@ -14,6 +14,10 @@ typedef struct {
     int (*insert)(Container *list, size_t index, House value);
 int (*push_front)(Container *list, House value);
 int (*push_back)(Container *list, House value);
+int (*erase)(Container *list, size_t index);
+int (*pop_front)(Container *list);
+int (*pop_back)(Container *list);
+void (*clear)(Container *list);
 } ContainerMethods;
 
 struct Container {
@@ -30,3 +34,7 @@ House *last(Container *list);
 int insert(Container *list, size_t index, House value);
 int push_front(Container *list, House value);
 int push_back(Container *list, House value);
+int erase(Container *list, size_t index);
+int pop_front(Container *list);
+int pop_back(Container *list);
+void clear(Container *list);
