@@ -19,3 +19,4 @@ typedef struct {
     int floors;
     double area;
 } House;
+char *material_name(Material type);
