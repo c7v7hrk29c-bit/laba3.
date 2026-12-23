@@ -2,6 +2,10 @@
 
 char *material_name(Material type)
 {
-    char *names[] = {"панельный", "кирпичный", "монолитный"};
+       char *names[] = {
+        [PANEL] = "панельный",
+        [BRICK] = "кирпичный",
+        [MONOLITH] = "монолитный"
+    };
     return names[type];
 }
