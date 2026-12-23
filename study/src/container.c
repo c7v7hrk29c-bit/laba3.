@@ -19,16 +19,20 @@ void init(Container *list)
         .at = at,
         .first = first,
         .last = last,
+        .next = next,
+        .previous = previous,
         .insert = insert,
         .push_front = push_front,
         .push_back = push_back,
         .erase = erase,
         .pop_front = pop_front,
         .pop_back = pop_back,
+        .swap_items = swap_items,
+        .from_array = from_array,
+        .to_array = to_array,
         .clear = clear
     };
 }
-
 size_t length(Container *list)
 {
     return list->size;
@@ -193,4 +197,115 @@ void clear(Container *list)
         remove_block(list, list->first);
 
     init(list);
+}
+static House *neighbor(Container *list, House *item, bool forward)
+{
+    for (Block *current_block = list->first;
+         current_block;
+         current_block = current_block->next_block) {
+
+        for (size_t index = 0; index < current_block->used; ++index) {
+            if (&current_block->data[index] != item)
+                continue;
+
+            if (forward) {
+                if (index + 1 < current_block->used)
+                    return &current_block->data[index + 1];
+
+                return current_block->next_block
+                    ? &current_block->next_block->data[0]
+                    : NULL;
+            }
+
+            if (index > 0)
+                return &current_block->data[index - 1];
+
+            Block *previous_block = current_block->previous_block;
+
+            return previous_block
+                ? &previous_block->data[previous_block->used - 1]
+                : NULL;
+        }
+    }
+
+    return NULL;
+}
+
+House *next(Container *list, House *item)
+{
+    return neighbor(list, item, true);
+}
+
+House *previous(Container *list, House *item)
+{
+    return neighbor(list, item, false);
+}
+
+int swap_items(Container *list, size_t first_index, size_t second_index)
+{
+    House *first_house = at(list, first_index);
+    House *second_house = at(list, second_index);
+
+    if (!first_house || !second_house) {
+        fprintf(stderr, "Неверный индекс при обмене.\n");
+        return 1;
+    }
+
+    House temporary_house = *first_house;
+    *first_house = *second_house;
+    *second_house = temporary_house;
+
+    return 0;
+}
+
+int from_array(Container *list, House *array, size_t house_count)
+{
+    Container copy;
+    init(&copy);
+
+    if (!array && house_count) {
+        fprintf(stderr, "Некорректный массив.\n");
+        return 1;
+    }
+
+    for (size_t index = 0; index < house_count; ++index) {
+        if (push_back(&copy, array[index])) {
+            clear(&copy);
+            return 1;
+        }
+    }
+
+    clear(list);
+    *list = copy;
+
+    return 0;
+}
+
+int to_array(Container *list, House **array)
+{
+    *array = NULL;
+
+    if (!list->size)
+        return 0;
+
+    if (list->size > SIZE_MAX / sizeof **array ||
+        !(*array = (House *)malloc(list->size * sizeof **array))) {
+        fprintf(stderr, "Нет памяти для массива.\n");
+        return 1;
+    }
+
+    size_t offset = 0;
+
+    for (Block *current_block = list->first;
+         current_block;
+         current_block = current_block->next_block) {
+
+        memcpy(*array + offset,
+               current_block->data,
+               current_block->used * sizeof(House));
+
+        offset += current_block->used;
+    }
+
+    return 0;
 }
