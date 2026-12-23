@@ -11,6 +11,9 @@ typedef struct {
     House *(*at)(Container *list, size_t index);
     House *(*first)(Container *list);
     House *(*last)(Container *list);
+    int (*insert)(Container *list, size_t index, House value);
+int (*push_front)(Container *list, House value);
+int (*push_back)(Container *list, House value);
 } ContainerMethods;
 
 struct Container {
@@ -24,3 +27,6 @@ size_t length(Container *list);
 House *at(Container *list, size_t index);
 House *first(Container *list);
 House *last(Container *list);
+int insert(Container *list, size_t index, House value);
+int push_front(Container *list, House value);
+int push_back(Container *list, House value);
