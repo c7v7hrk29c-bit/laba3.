@@ -21,3 +21,12 @@ House generate_house()
     return house;
 }
 
+int generate_data(FILE *output_stream, size_t house_count)
+{
+    for (size_t house_index = 0; house_index < house_count; ++house_index) {
+        House house = generate_house();
+        if (write_csv(output_stream, &house))
+            return 1;
+    }
+    return 0;
+}
