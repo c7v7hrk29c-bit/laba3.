@@ -50,3 +50,103 @@ int read_line(FILE *input_stream, char **line)
     return 0;
 }
 
+static bool split(char *text, char **fields)
+{
+    for (int field_index = 0; field_index < 9; ++field_index) {
+        char *destination = text;
+        fields[field_index] = destination;
+        if (*text == '"') {
+            ++text;
+            while (*text && (*text != '"' || text[1] == '"')) {
+                if (*text == '"')
+                    ++text;
+                *destination++ = *text++;
+            }
+            if (*text != '"')
+                return false;
+            ++text;
+        } else {
+            while (*text && *text != ',') {
+                if (*text == '"')
+                    return false;
+                *destination++ = *text++;
+            }
+        }
+        if (destination == fields[field_index] || *text != (field_index == 8 ? '\0' : ','))
+            return false;
+        ++text;
+        *destination = '\0';
+    }
+    return true;
+}
+
+static bool positive(char *text, int *result)
+{
+    char *end_pointer;
+    errno = 0;
+    long parsed_number = strtol(text, &end_pointer, 10);
+    if (*text < '0' || *text > '9' || errno || *end_pointer || parsed_number < 1 || parsed_number > INT_MAX)
+        return false;
+    *result = (int)parsed_number;
+    return true;
+}
+
+static bool logical(char *text, bool *result)
+{
+    if (!strcmp(text, "1") || !strcmp(text, "YES"))
+        *result = true;
+    else if (!strcmp(text, "0") || !strcmp(text, "NO"))
+        *result = false;
+    else
+        return false;
+    return true;
+}
+
+static bool parse_house(char *text, House *house)
+{
+    char *fields[9];
+    if (!split(text, fields) || strlen(fields[0]) >= sizeof house->developer ||
+        strlen(fields[1]) >= sizeof house->district ||
+        strpbrk(fields[0], "\t\r") || strpbrk(fields[1], "\t\r"))
+        return false;
+    strcpy(house->developer, fields[0]);
+    strcpy(house->district, fields[1]);
+    if (!strcmp(fields[2], material_name(PANEL)))
+        house->material = PANEL;
+    else if (!strcmp(fields[2], material_name(BRICK)))
+        house->material = BRICK;
+    else if (!strcmp(fields[2], material_name(MONOLITH)))
+        house->material = MONOLITH;
+    else
+        return false;
+    if (strlen(fields[3]) != 4 || !positive(fields[3], &house->year) || house->year < 1000 ||
+        !logical(fields[4], &house->lift) || !logical(fields[5], &house->chute) ||
+        !positive(fields[6], &house->flats) || !positive(fields[7], &house->floors))
+        return false;
+    char *end_pointer;
+    errno = 0;
+    house->area = strtod(fields[8], &end_pointer);
+    return !errno && !*end_pointer && isfinite(house->area) && house->area > 0 &&
+           strspn(fields[8], "0123456789.eE+-") == strlen(fields[8]);
+}
+
+int read_csv(FILE *input_stream, Container *list)
+{
+    for (size_t row = 1; ; ++row) {
+        char *line;
+        if (read_line(input_stream, &line))
+            return 1;
+        if (!line)
+            return 0;
+        House house = {0};
+        bool valid = parse_house(line, &house);
+        free(line);
+        if (!valid) {
+            fprintf(stderr, "Ошибка CSV в строке %zu. Проверьте девять полей.\n", row);
+            return 1;
+        }
+        if (push_back(list, house))
+            return 1;
+    }
+}
+
