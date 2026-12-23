@@ -15,7 +15,15 @@ for chart, column, label, color in zip(charts, ["shell_ms", "patience_ms"],
         ["Шелла", "Терпеливая"], ["#126a78", "#ae4528"]):
     samples = [data[column][data["n"] == size] for size in sizes]
     means = np.array([group.mean() for group in samples])
-    errors = [group.std(ddof=1) / np.sqrt(len(group)) for group in samples]
+    if any(len(group) != 15 for group in samples):
+        sys.exit("Необходимо 15 измерений для каждого размера.")
+
+    student_coefficient = 2.144787
+
+    errors = [
+    student_coefficient * group.std(ddof=1) / np.sqrt(len(group))
+        for group in samples
+    ]
     power, intercept = np.polyfit(np.log(sizes), np.log(means), 1)
     factor = np.exp(intercept)
     residual = means - factor * sizes**power
@@ -36,7 +44,7 @@ for chart, column, label, color in zip(charts, ["shell_ms", "patience_ms"],
     grid = np.linspace(min(sizes), max(sizes), 250)
     chart.plot(grid, factor * grid**power, color=color, label="Модель")
     chart.errorbar(sizes, means, yerr=errors, fmt="o", color="#182e46",
-                   capsize=4, markersize=4, label="Среднее ± стандартная ошибка")
+                   capsize=4, markersize=4, label="Среднее и 95% ДИ Стьюдента")
     chart.set_title(label, fontsize=15, color=color)
     chart.set_xlabel("Количество домов")
     chart.set_ylabel("Время сортировки, мс")
