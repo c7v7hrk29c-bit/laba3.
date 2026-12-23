@@ -48,3 +48,14 @@ static int area(House *first_house, House *second_house)
 }
 
 
+Comparator choose_compare(char *field)
+{
+    char *keys[] = {"developer", "district", "material", "year", "lift",
+                    "chute", "flats", "floors", "area"};
+    Comparator functions[] = {developer, district, material, year, lift,
+                           chute, flats, floors, area};
+    for (size_t field_index = 0; field_index < sizeof keys / sizeof *keys; ++field_index)
+        if (strcmp(field, keys[field_index]) == 0)
+            return functions[field_index];
+    return NULL;
+}
