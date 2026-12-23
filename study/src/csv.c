@@ -150,3 +150,34 @@ int read_csv(FILE *input_stream, Container *list)
     }
 }
 
+static bool put_field(FILE *output_stream, char *text)
+{
+    if (!strpbrk(text, ",\""))
+        return fputs(text, output_stream) >= 0;
+    if (fputc('"', output_stream) == EOF)
+        return false;
+    while (*text) {
+        if (*text == '"' && fputc('"', output_stream) == EOF)
+            return false;
+        if (fputc(*text++, output_stream) == EOF)
+            return false;
+    }
+    return fputc('"', output_stream) != EOF;
+}
+
+int write_csv(FILE *output_stream, House *house)
+{
+    char area[64];
+    int digits = snprintf(area, sizeof area, "%.2f", house->area);
+    if (digits < 0 || (size_t)digits >= sizeof area || strtod(area, NULL) != house->area)
+        snprintf(area, sizeof area, "%.17g", house->area);
+    if (!put_field(output_stream, house->developer) || fputc(',', output_stream) == EOF ||
+        !put_field(output_stream, house->district) ||
+        fprintf(output_stream, ",%s,%d,%d,%d,%d,%d,", material_name(house->material),
+                house->year, house->lift, house->chute, house->flats, house->floors) < 0 ||
+        fprintf(output_stream, "%s\n", area) < 0) {
+        fprintf(stderr, "Ошибка записи CSV.\n");
+        return 1;
+    }
+    return 0;
+}
