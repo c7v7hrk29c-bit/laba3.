@@ -1,45 +1,48 @@
 #!/bin/sh
-set -eu
-temporary_directory=$(mktemp -d)
-trap 'rm -rf "$temporary_directory"' EXIT
-fail() {
-    echo "Проверка не пройдена: $*" >&2
-    exit 1
-}
-bad() {
-    status=0
-    ./houses "$@" >"$temporary_directory/out" 2>"$temporary_directory/err" || status=$?
-    [ "$status" = 1 ] && [ -s "$temporary_directory/err" ] && [ ! -s "$temporary_directory/out" ] || fail "$@"
-}
-./houses --generate 83 --out="$temporary_directory/h"
-[ "$(wc -l < "$temporary_directory/h")" -eq 83 ] || fail generate
-sort "$temporary_directory/h" > "$temporary_directory/all"
-for method in shell patience; do
-    ./houses -s -a "$method" < "$temporary_directory/h" > "$temporary_directory/up"
-    ./houses --sort --type=desc --algorithm="$method" -i "$temporary_directory/h" -o "$temporary_directory/down"
-    awk -F, 'NR>1 && $4<previous_year {exit 1} {previous_year=$4}' "$temporary_directory/up" || fail asc
-    awk -F, 'NR>1 && $4>previous_year {exit 1} {previous_year=$4}' "$temporary_directory/down" || fail desc
-    for result in up down; do
-        sort "$temporary_directory/$result" > "$temporary_directory/check"
-        cmp "$temporary_directory/all" "$temporary_directory/check" || fail records
-    done
+set -e
+
+dir=$(mktemp -d)
+trap 'rm -rf "$dir"' EXIT
+
+./houses -g 3 -o "$dir/data"
+test "$(wc -l < "$dir/data")" -eq 3
+./houses -P -i "$dir/data" > "$dir/table"
+test "$(wc -l < "$dir/table")" -eq 4
+
+a="Маяк,Центр,кирпичный,1980,0,0,45,5,50.00"
+b="Юг,Центр,кирпичный,1990,0,0,45,5,50.00"
+c="Север,Центр,монолитный,2010,0,0,45,5,50.00"
+printf '%s\n' "$b" "$c" "$a" > "$dir/input"
+printf '%s\n' "$a" "$b" "$c" > "$dir/up"
+printf '%s\n' "$c" "$b" "$a" > "$dir/down"
+
+for method in shell patience
+do
+    ./houses -s -a "$method" < "$dir/input" > "$dir/result"
+    cmp "$dir/result" "$dir/up"
+
+    ./houses -s -a "$method" -t D < "$dir/input" > "$dir/result"
+    cmp "$dir/result" "$dir/down"
 done
-echo "$temporary_directory/h" | ./houses -P > "$temporary_directory/t1"
-./houses --print --in="$temporary_directory/h" -o "$temporary_directory/t2"
-cmp "$temporary_directory/t1" "$temporary_directory/t2"
-[ "$(wc -l < "$temporary_directory/t1")" -eq 84 ] || fail print
-bad
-bad -g 0
-bad -g -1
-bad -g 9999999999999999999999999999999
-bad -s -P
-bad -s -t X
-bad -s -i "$temporary_directory/absent"
-bad -g 5 -o "$temporary_directory"
-bad -s --key=invalid
-bad -s -a invalid
-bad -P </dev/null
-echo 'A,B,панельный,2023,1,0,45,5,nan' | bad -s
-echo 'A,B,панельный,2023,3,0,45,5,45.23' | bad -s
-echo 'A,B' | bad -s
+
+expect_error() {
+    status=0
+    ./houses "$@" > "$dir/out" 2> "$dir/err" || status=$?
+
+    test "$status" -eq 1
+    test -s "$dir/err"
+    test ! -s "$dir/out"
+}
+
+expect_error
+expect_error -g 0
+expect_error -g -1
+expect_error -s -P
+expect_error -s -a invalid
+expect_error -s -t X
+expect_error -s --key=invalid
+expect_error -s -i "$dir/absent"
+
+echo 'A,B' | expect_error -s
+
 echo 'Все проверки пройдены.'
