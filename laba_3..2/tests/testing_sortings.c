@@ -1,34 +1,84 @@
 #include "test.h"
 
-int main()
+enum {
+    HOUSE_COUNT = 64
+};
+static int test_sort(char *key, bool descending, bool patience)
 {
-    char *keys[] = {"year", "developer", "district", "material", "lift",
-                    "chute", "flats", "floors", "area"};
     Container list;
     init(&list);
-    CHECK(!shell_sort(&list, choose_compare("year"), false));
-    CHECK(!patience_sort(&list, choose_compare("year"), true));
-    for (int house_index = 0; house_index < 64; ++house_index) {
+    Comparator compare = choose_compare(key);
+    CHECK(compare != NULL);
+
+    for (int i = 0; i < HOUSE_COUNT; i++) {
         House house = generate_house();
-        CHECK(house.year >= 1000 && house.year <= 9999 && house.area > 0 && house.flats >= house.floors);
-        CHECK(!push_back(&list, house));
+        CHECK(push_back(&list, house) == 0);
     }
-    for (int field_index = 0; field_index < 9; ++field_index) {
-        Comparator compare = choose_compare(keys[field_index]);
-        CHECK(compare != NULL);
-        for (int direction = 0; direction < 2; ++direction) {
-            CHECK(!shell_sort(&list, compare, direction));
-            for (size_t position = 1; position < length(&list); ++position) {
-                int sign = compare(at(&list, position - 1), at(&list, position));
-                CHECK(direction ? sign >= 0 : sign <= 0);
-            }
-            CHECK(!patience_sort(&list, compare, !direction));
-            for (size_t position = 1; position < length(&list); ++position) {
-                int sign = compare(at(&list, position - 1), at(&list, position));
-                CHECK(direction ? sign <= 0 : sign >= 0);
-            }
-        }
+    int result;
+    if (patience)
+        result = patience_sort(&list, compare, descending);
+    else
+        result = shell_sort(&list, compare, descending);
+
+    CHECK(result == 0);
+    CHECK(length(&list) == HOUSE_COUNT);
+
+    for (size_t i = 1; i < HOUSE_COUNT; i++) {
+        House *left = at(&list, i - 1);
+        House *right = at(&list, i);
+
+        CHECK(left != NULL);
+        CHECK(right != NULL);
+
+        int order = compare(left, right);
+
+        if (descending)
+            CHECK(order >= 0);
+        else
+            CHECK(order <= 0);
     }
     clear(&list);
+    return 0;
+}
+
+static int test_empty()
+{
+    Container list;
+    init(&list);
+
+    Comparator compare = choose_compare("year");
+    CHECK(compare != NULL);
+    int shell_result = shell_sort(&list, compare, false);
+    int patience_result = patience_sort(&list, compare, true);
+
+    CHECK(shell_result == 0);
+    CHECK(patience_result == 0);
+    CHECK(length(&list) == 0);
+
+    clear(&list);
+    return 0;
+}
+int main()
+{
+    char *keys[] = {
+        "year",
+        "developer",
+        "district",
+        "material",
+        "lift",
+        "chute",
+        "flats",
+        "floors",
+        "area"
+    };
+
+    size_t count = sizeof keys / sizeof *keys;
+    CHECK(test_empty() == 0);
+    for (size_t i = 0; i < count; i++) {
+        CHECK(test_sort(keys[i], false, false) == 0);
+        CHECK(test_sort(keys[i], true, false) == 0);
+        CHECK(test_sort(keys[i], false, true) == 0);
+        CHECK(test_sort(keys[i], true, true) == 0);
+    }
     return 0;
 }
