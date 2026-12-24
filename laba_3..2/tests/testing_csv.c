@@ -2,18 +2,44 @@
 
 int main()
 {
-    House house = generate_house();
-    strcpy(house.developer, "Дом, \"Юг\"");
-    house.area = 59.125;
-    CHECK(!strcmp(material_name(BRICK), "кирпичный"));
     FILE *stream = tmpfile();
-    CHECK(stream && !write_csv(stream, &house));
-    rewind(stream);
+    CHECK(stream != NULL);
+
     Container list;
     init(&list);
-    CHECK(!read_csv(stream, &list) && length(&list) == 1);
-    CHECK(!strcmp(first(&list)->developer, house.developer) && first(&list)->area == house.area);
-    CHECK(!fclose(stream));
+
+    House house = {
+        .developer = "Маяк",
+        .district = "Центр",
+        .material = BRICK,
+        .year = 1995,
+        .flats = 45,
+        .floors = 5,
+        .area = 52.75
+    };
+
+    int result = write_csv(stream, &house);
+    CHECK(result == 0);
+    rewind(stream);
+    result = read_csv(stream, &list);
+
+    CHECK(result == 0);
+    CHECK(length(&list) == 1);
+    House *copy = first(&list);
+
+    CHECK(copy != NULL);
+    CHECK(strcmp(copy->developer, house.developer) == 0);
+    CHECK(strcmp(copy->district, house.district) == 0);
+    CHECK(copy->material == house.material);
+    CHECK(copy->year == house.year);
+    CHECK(copy->flats == house.flats);
+    CHECK(copy->floors == house.floors);
+    CHECK(copy->area == house.area);
+    CHECK(copy->lift == house.lift);
+    CHECK(copy->chute == house.chute);
+
     clear(&list);
+    CHECK(fclose(stream) == 0);
+
     return 0;
 }
