@@ -3,17 +3,29 @@
 int main()
 {
     FILE *stream = tmpfile();
-    CHECK(stream && !generate_data(stream, 33));
-    rewind(stream);
+    CHECK(stream != NULL);
     Container list;
     init(&list);
-    CHECK(!read_csv(stream, &list) && list.size == 33);
-    for (size_t index = 0; index < list.size; ++index) {
-        House *house = at(&list, index);
-        CHECK(house->year >= 1000 && house->year <= 9999);
-        CHECK(house->area > 0 && house->flats >= house->floors);
+    size_t count = 33;
+
+    int result = generate_data(stream, count);
+    CHECK(result == 0);
+    rewind(stream);
+    result = read_csv(stream, &list);
+
+    CHECK(result == 0);
+    CHECK(length(&list) == count);
+
+    for (size_t i = 0; i < count; i++) {
+        House *house = at(&list, i);
+
+        CHECK(house != NULL);
+        CHECK(house->year >= 1970 && house->year <= 2025);
+        CHECK(house->area >= 30 && house->area <= 110);
+        CHECK(house->flats >= house->floors);
     }
+
     clear(&list);
-    CHECK(!fclose(stream));
+    CHECK(fclose(stream) == 0);
     return 0;
 }
