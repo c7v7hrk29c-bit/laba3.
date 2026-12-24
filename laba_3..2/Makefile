@@ -1,4 +1,4 @@
-.PHONY: all clean test benchmark measure analyze examples
+.PHONY: all clean test benchmark measure examples
 
 CC = cc
 CPPFLAGS = -Iinclude
@@ -42,9 +42,6 @@ benchmark: build/benchmark_runner
 	./build/benchmark_runner > benchmark/benchmark_results.csv
 
 measure: benchmark
-
-analyze:
-	python3 benchmark/analyze.py benchmark/benchmark_results.csv
 
 examples: houses
 	./houses -P -i input.csv -o input.txt
