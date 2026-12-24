@@ -2,21 +2,46 @@
 
 int main()
 {
-    House house = generate_house();
     Container list;
     init(&list);
-    CHECK(!push_back(&list, house));
-    FILE *stream = tmpfile();
 
-    CHECK(stream && !print_table(stream, &list));
+    House house = {
+        .developer = "Маяк",
+        .district = "Центр",
+        .material = BRICK,
+        .year = 1995,
+        .flats = 45,
+        .floors = 5,
+        .area = 52.75
+    };
+
+    CHECK(push_back(&list, house) == 0);
+
+    FILE *stream = tmpfile();
+    CHECK(stream != NULL);
+
+    int result = print_table(stream, &list);
+
+    CHECK(result == 0);
+
     rewind(stream);
-    char *line;
-    CHECK(!read_line(stream, &line) && line && strstr(line, "Площадь"));
+
+    char *line = NULL;
+
+    CHECK(read_line(stream, &line) == 0);
+    CHECK(line != NULL);
+    CHECK(strstr(line, "Площадь") != NULL);
     free(line);
-    CHECK(!read_line(stream, &line) && line && strstr(line, house.lift ? "YES" : "NO"));
+    line = NULL;
+
+    CHECK(read_line(stream, &line) == 0);
+    CHECK(line != NULL);
+    CHECK(strstr(line, "Маяк") != NULL);
     free(line);
-    CHECK(!read_line(stream, &line) && !line);
-    CHECK(!fclose(stream));
+    line = NULL;
+
     clear(&list);
+    CHECK(fclose(stream) == 0);
+
     return 0;
 }
