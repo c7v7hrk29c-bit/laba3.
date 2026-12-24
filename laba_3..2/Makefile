@@ -39,7 +39,8 @@ build/benchmark_runner: benchmark/benchmark.c $(LIBRARY)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $^ -o $@
 
 benchmark: build/benchmark_runner
-	./build/benchmark_runner > benchmark/benchmark_results.csv
+	./build/benchmark_runner > benchmark/series.csv.tmp
+	mv benchmark/series.csv.tmp benchmark/series.csv
 
 measure: benchmark
 
