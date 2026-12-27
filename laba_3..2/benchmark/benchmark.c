@@ -5,7 +5,7 @@
 
 enum {
     SEED = 15,
-    STEP = 64,
+    STEP = 32,
     MAX_HOUSES = 640,
     SERIES = 15,
     REPEATS = 5,
