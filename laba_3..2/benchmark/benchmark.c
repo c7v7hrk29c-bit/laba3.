@@ -12,7 +12,7 @@ enum {
     MS_PER_SECOND = 1000
 };
 
-static int measure(int count, int run, Comparator compare)
+static int measure(int count, int run, Comparator compare, House *houses, int mode)
 {
     Container shell[REPEATS], patience[REPEATS];
     for (int i = 0; i < REPEATS; i++) {
@@ -23,7 +23,7 @@ static int measure(int count, int run, Comparator compare)
     int error = 0;
     for (int i = 0; i < REPEATS && !error; i++) {
         for (int j = 0; j < count; j++) {
-            House house = generate_house();
+            House house = houses[j];
             if (push_back(&shell[i], house) ||
                 push_back(&patience[i], house)) {
                 error = 1;
@@ -40,7 +40,6 @@ static int measure(int count, int run, Comparator compare)
         error = patience_sort(&patience[i], compare, false);
 
     clock_t end = clock();
-
     for (int i = 0; i < REPEATS; i++) {
         clear(&shell[i]);
         clear(&patience[i]);
@@ -60,13 +59,12 @@ static int measure(int count, int run, Comparator compare)
     double shell_ms = (double)(middle - start)
                       * MS_PER_SECOND / CLOCKS_PER_SEC;
     double patience_ms = (double)(end - middle)
-                         * MS_PER_SECOND / CLOCKS_PER_SEC;
-
-    if (printf("%d,%d,%.9f,%.9f\n", count, run,
-               shell_ms / REPEATS,
-               patience_ms / REPEATS) < 0 || fflush(stdout)) {
-        fprintf(stderr, "Ошибка записи результатов.\n");
-        return 1;
+                            * MS_PER_SECOND / CLOCKS_PER_SEC;
+    if (printf("%d,%d,%d,%.9f,%.9f\n", count, run, mode,
+           shell_ms / REPEATS,
+           patience_ms / REPEATS) < 0 || fflush(stdout)) {
+    fprintf(stderr, "Ошибка записи результатов.\n");
+    return 1;
     }
     return 0;
 }
@@ -74,13 +72,25 @@ int main()
 {
     srand(SEED);
     Comparator compare = choose_compare("year");
-    if (!compare || puts("n,run,shell_ms,patience_ms") < 0) {
+
+    if (!compare || puts("n,run,mode,shell_ms,patience_ms") < 0) {
         fprintf(stderr, "Ошибка запуска измерений.\n");
         return 1;
     }
+    House houses[MAX_HOUSES];
     for (int count = STEP; count <= MAX_HOUSES; count += STEP) {
+        for (int j = 0; j < count; j++)
+            houses[j] = generate_house();
+
         for (int run = 1; run <= SERIES; run++) {
-            if (measure(count, run, compare))
+            if (measure(count, run, compare, houses, 0))
+                return 1;
+        }
+        for (int run = 1; run <= SERIES; run++) {
+            for (int j = 0; j < count; j++)
+                houses[j] = generate_house();
+
+            if (measure(count, run, compare, houses, 1))
                 return 1;
         }
     }
