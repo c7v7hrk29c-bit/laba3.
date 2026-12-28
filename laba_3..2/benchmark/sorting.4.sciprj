@@ -1,0 +1,314 @@
+SciDAVis 2.2.8 project file
+<scripting-lang>	muParser
+<windows>	4
+<table>
+10947
+<table creation_time="2026-27-12 16:23:28:000" caption_spec="%n%C{ - }%c" name="Таблица1" columns="5" rows="30"><comment><![CDATA[]]></comment><column creation_time="2026-27-12 16:23:28:384" caption_spec="%n%C{ - }%c" name="1" type="TypeDouble" mode="Numeric" plot_designation="X"><comment><![CDATA[]]></comment><input_filter><simple_filter creation_time="2026-27-12 16:23:28:388" caption_spec="%n%C{ - }%c" name="InputFilter" filter_name="String2DoubleFilter"><comment><![CDATA[]]></comment></simple_filter></input_filter><output_filter><simple_filter creation_time="2026-27-12 16:23:28:393" caption_spec="%n%C{ - }%c" name="OutputFilter" format="g" digits="6" filter_name="Double2StringFilter"><comment><![CDATA[]]></comment></simple_filter></output_filter><row type="TypeDouble" index="0" invalid="no">3.2000000000000000e+01</row><row type="TypeDouble" index="1" invalid="no">6.4000000000000000e+01</row><row type="TypeDouble" index="2" invalid="no">9.6000000000000000e+01</row><row type="TypeDouble" index="3" invalid="no">1.2800000000000000e+02</row><row type="TypeDouble" index="4" invalid="no">1.6000000000000000e+02</row><row type="TypeDouble" index="5" invalid="no">1.9200000000000000e+02</row><row type="TypeDouble" index="6" invalid="no">2.2400000000000000e+02</row><row type="TypeDouble" index="7" invalid="no">2.5600000000000000e+02</row><row type="TypeDouble" index="8" invalid="no">2.8800000000000000e+02</row><row type="TypeDouble" index="9" invalid="no">3.2000000000000000e+02</row><row type="TypeDouble" index="10" invalid="no">3.5200000000000000e+02</row><row type="TypeDouble" index="11" invalid="no">3.8400000000000000e+02</row><row type="TypeDouble" index="12" invalid="no">4.1600000000000000e+02</row><row type="TypeDouble" index="13" invalid="no">4.4800000000000000e+02</row><row type="TypeDouble" index="14" invalid="no">4.8000000000000000e+02</row><row type="TypeDouble" index="15" invalid="no">5.1200000000000000e+02</row><row type="TypeDouble" index="16" invalid="no">5.4400000000000000e+02</row><row type="TypeDouble" index="17" invalid="no">5.7600000000000000e+02</row><row type="TypeDouble" index="18" invalid="no">6.0800000000000000e+02</row><row type="TypeDouble" index="19" invalid="no">6.4000000000000000e+02</row></column><column creation_time="2026-27-12 16:23:28:394" caption_spec="%n%C{ - }%c" name="2" type="TypeDouble" mode="Numeric" plot_designation="Y"><comment><![CDATA[]]></comment><input_filter><simple_filter creation_time="2026-27-12 16:23:28:394" caption_spec="%n%C{ - }%c" name="InputFilter" filter_name="String2DoubleFilter"><comment><![CDATA[]]></comment></simple_filter></input_filter><output_filter><simple_filter creation_time="2026-27-12 16:23:28:394" caption_spec="%n%C{ - }%c" name="OutputFilter" format="g" digits="6" filter_name="Double2StringFilter"><comment><![CDATA[]]></comment></simple_filter></output_filter><row type="TypeDouble" index="0" invalid="no">2.6422370600000002e-03</row><row type="TypeDouble" index="1" invalid="no">9.2315807400000002e-03</row><row type="TypeDouble" index="2" invalid="no">2.0099566700000002e-02</row><row type="TypeDouble" index="3" invalid="no">3.4849733000000001e-02</row><row type="TypeDouble" index="4" invalid="no">4.4209007299999999e-02</row><row type="TypeDouble" index="5" invalid="no">7.4102965899999998e-02</row><row type="TypeDouble" index="6" invalid="no">8.3907423499999995e-02</row><row type="TypeDouble" index="7" invalid="no">1.2782390699999999e-01</row><row type="TypeDouble" index="8" invalid="no">1.3803454600000001e-01</row><row type="TypeDouble" index="9" invalid="no">2.0240273200000000e-01</row><row type="TypeDouble" index="10" invalid="no">2.1789149099999999e-01</row><row type="TypeDouble" index="11" invalid="no">3.6778374000000003e-01</row><row type="TypeDouble" index="12" invalid="no">3.4262826800000001e-01</row><row type="TypeDouble" index="13" invalid="no">4.9787573499999999e-01</row><row type="TypeDouble" index="14" invalid="no">5.4015209099999995e-01</row><row type="TypeDouble" index="15" invalid="no">9.4878746700000005e-01</row><row type="TypeDouble" index="16" invalid="no">8.9761262300000000e-01</row><row type="TypeDouble" index="17" invalid="no">1.1998531299999999e+00</row><row type="TypeDouble" index="18" invalid="no">1.2684492599999999e+00</row><row type="TypeDouble" index="19" invalid="no">2.0576695699999998e+00</row></column><column creation_time="2026-27-12 16:24:00:291" caption_spec="%n%C{ - }%c" name="3" type="TypeDouble" mode="Numeric" plot_designation="yErr"><comment><![CDATA[]]></comment><input_filter><simple_filter creation_time="2026-27-12 16:24:00:291" caption_spec="%n%C{ - }%c" name="InputFilter" filter_name="String2DoubleFilter"><comment><![CDATA[]]></comment></simple_filter></input_filter><output_filter><simple_filter creation_time="2026-27-12 16:24:00:291" caption_spec="%n%C{ - }%c" name="OutputFilter" format="g" digits="6" filter_name="Double2StringFilter"><comment><![CDATA[]]></comment></simple_filter></output_filter><row type="TypeDouble" index="0" invalid="no">2.0309193500000000e-04</row><row type="TypeDouble" index="1" invalid="no">7.7409425899999996e-04</row><row type="TypeDouble" index="2" invalid="no">1.1652464499999999e-03</row><row type="TypeDouble" index="3" invalid="no">1.9584071200000001e-03</row><row type="TypeDouble" index="4" invalid="no">2.3504227999999999e-03</row><row type="TypeDouble" index="5" invalid="no">4.7143166399999997e-03</row><row type="TypeDouble" index="6" invalid="no">2.3723417600000000e-03</row><row type="TypeDouble" index="7" invalid="no">6.0755046899999996e-03</row><row type="TypeDouble" index="8" invalid="no">3.4812442000000002e-03</row><row type="TypeDouble" index="9" invalid="no">8.7457231999999996e-03</row><row type="TypeDouble" index="10" invalid="no">6.2685839500000000e-03</row><row type="TypeDouble" index="11" invalid="no">2.0145909100000001e-02</row><row type="TypeDouble" index="12" invalid="no">9.2772539600000006e-03</row><row type="TypeDouble" index="13" invalid="no">1.7748915399999999e-02</row><row type="TypeDouble" index="14" invalid="no">1.7888414200000001e-02</row><row type="TypeDouble" index="15" invalid="no">3.5764705399999999e-02</row><row type="TypeDouble" index="16" invalid="no">2.0049846800000000e-02</row><row type="TypeDouble" index="17" invalid="no">3.4763998099999999e-02</row><row type="TypeDouble" index="18" invalid="no">1.3573031200000000e-02</row><row type="TypeDouble" index="19" invalid="no">7.9023807900000007e-02</row></column><column creation_time="2026-27-12 16:24:33:474" caption_spec="%n%C{ - }%c" name="4" type="TypeDouble" mode="Numeric" plot_designation="Y"><comment><![CDATA[]]></comment><input_filter><simple_filter creation_time="2026-27-12 16:24:33:474" caption_spec="%n%C{ - }%c" name="InputFilter" filter_name="String2DoubleFilter"><comment><![CDATA[]]></comment></simple_filter></input_filter><output_filter><simple_filter creation_time="2026-27-12 16:24:33:474" caption_spec="%n%C{ - }%c" name="OutputFilter" format="g" digits="6" filter_name="Double2StringFilter"><comment><![CDATA[]]></comment></simple_filter></output_filter><row type="TypeDouble" index="0" invalid="no">6.9172504900000004e-03</row><row type="TypeDouble" index="1" invalid="no">3.0780076800000000e-02</row><row type="TypeDouble" index="2" invalid="no">7.5848885399999996e-02</row><row type="TypeDouble" index="3" invalid="no">1.4128183599999999e-01</row><row type="TypeDouble" index="4" invalid="no">2.3103750000000001e-01</row><row type="TypeDouble" index="5" invalid="no">3.6124539000000000e-01</row><row type="TypeDouble" index="6" invalid="no">5.2323185200000000e-01</row><row type="TypeDouble" index="7" invalid="no">7.4250032700000002e-01</row><row type="TypeDouble" index="8" invalid="no">1.0176357000000000e+00</row><row type="TypeDouble" index="9" invalid="no">1.3258716800000001e+00</row><row type="TypeDouble" index="10" invalid="no">1.7750201600000000e+00</row><row type="TypeDouble" index="11" invalid="no">2.3317165900000001e+00</row><row type="TypeDouble" index="12" invalid="no">3.0397687100000002e+00</row><row type="TypeDouble" index="13" invalid="no">4.0913611100000002e+00</row><row type="TypeDouble" index="14" invalid="no">5.2399563200000001e+00</row><row type="TypeDouble" index="15" invalid="no">6.6368115899999998e+00</row><row type="TypeDouble" index="16" invalid="no">8.6190703699999993e+00</row><row type="TypeDouble" index="17" invalid="no">1.0681683300000000e+01</row><row type="TypeDouble" index="18" invalid="no">1.3717193900000000e+01</row><row type="TypeDouble" index="19" invalid="no">1.6431296300000000e+01</row></column><column creation_time="2026-27-12 16:24:57:249" caption_spec="%n%C{ - }%c" name="5" type="TypeDouble" mode="Numeric" plot_designation="yErr"><comment><![CDATA[]]></comment><input_filter><simple_filter creation_time="2026-27-12 16:24:57:249" caption_spec="%n%C{ - }%c" name="InputFilter" filter_name="String2DoubleFilter"><comment><![CDATA[]]></comment></simple_filter></input_filter><output_filter><simple_filter creation_time="2026-27-12 16:24:57:249" caption_spec="%n%C{ - }%c" name="OutputFilter" format="g" digits="6" filter_name="Double2StringFilter"><comment><![CDATA[]]></comment></simple_filter></output_filter><row type="TypeDouble" index="0" invalid="no">2.2816340000000000e-04</row><row type="TypeDouble" index="1" invalid="no">9.3910214400000000e-04</row><row type="TypeDouble" index="2" invalid="no">2.1494622299999999e-03</row><row type="TypeDouble" index="3" invalid="no">2.6847184300000000e-03</row><row type="TypeDouble" index="4" invalid="no">7.3394681900000001e-03</row><row type="TypeDouble" index="5" invalid="no">9.4493696400000000e-03</row><row type="TypeDouble" index="6" invalid="no">9.7265064500000002e-03</row><row type="TypeDouble" index="7" invalid="no">1.2027075700000001e-02</row><row type="TypeDouble" index="8" invalid="no">2.3349144499999998e-02</row><row type="TypeDouble" index="9" invalid="no">2.4751358399999999e-02</row><row type="TypeDouble" index="10" invalid="no">2.9999365500000000e-02</row><row type="TypeDouble" index="11" invalid="no">4.0745197400000002e-02</row><row type="TypeDouble" index="12" invalid="no">5.4068906500000000e-02</row><row type="TypeDouble" index="13" invalid="no">7.5599793299999996e-02</row><row type="TypeDouble" index="14" invalid="no">1.3398535100000000e-01</row><row type="TypeDouble" index="15" invalid="no">1.2645333900000000e-01</row><row type="TypeDouble" index="16" invalid="no">1.4924270400000000e-01</row><row type="TypeDouble" index="17" invalid="no">2.1184186999999999e-01</row><row type="TypeDouble" index="18" invalid="no">2.8607298399999997e-01</row><row type="TypeDouble" index="19" invalid="no">4.4166800400000000e-01</row></column><column_width column="0">120</column_width><column_width column="1">120</column_width><column_width column="2">142</column_width><column_width column="3">120</column_width><column_width column="4">142</column_width></table>
+geometry	0	411	196	28	minimized	
+
+</table>
+<multiLayer>
+График1	1	1	воскресенье, 27 декабря 2026 г. 16:28:31 MSK
+geometry	196	411	196	28	minimized	
+WindowLabel		2
+Margins	5	5	5	5
+Spacing	5	5
+LayerCanvasSize	1337	409
+Alignement	0	0
+<graph>
+ggeometry	7	5	1376	381
+PlotTitle	шелла<br>	#ff000000	4
+<Antialiasing>1</Antialiasing>
+Background	#ffffffff	255
+Margin	0
+Border	0	#d8000000
+grid	0	0	0	0	#ff0000ff	0	0	#ffa0a0a4	2	0	#ff0000ff	0	0	#ffa0a0a4	2	0	0	0	2	0
+EnabledAxes	1	0	1	0	
+AxesTitles	количество домов<br>	время сортировки в мс			
+AxesTitleColors	#ff000000	#ff000000	#ff000000	#ff000000	
+AxesTitleAlignment	4	4	4	4
+TitleFont	.AppleSystemUIFont	23	75	0	0	0
+ScaleFont0	.AppleSystemUIFont	20	75	0	0	0
+ScaleFont1	.AppleSystemUIFont	20	75	0	0	0
+ScaleFont2	.AppleSystemUIFont	20	75	0	0	0
+ScaleFont3	.AppleSystemUIFont	20	75	0	0	0
+AxisFont0	.AppleSystemUIFont	20	50	0	0	0
+AxisFont1	.AppleSystemUIFont	20	50	0	0	0
+AxisFont2	.AppleSystemUIFont	20	50	0	0	0
+AxisFont3	.AppleSystemUIFont	20	50	0	0	0
+EnabledTickLabels	1	1	1	1	
+AxesColors	#ff000000	#ff000000	#ff000000	#ff000000
+AxesNumberColors	#d8000000	#d8000000	#d8000000	#d8000000
+AxesBaseline	0	0	0	0	
+CanvasBackground	#ffffffff	255
+curve	Таблица1_1	Таблица1_2	1	0	#ff000000	0	1	5	1	#ff000000	#ff000000	0	#ff000000	0	1	0	64		2	0	0	29	1
+ErrorBars	1	Таблица1_1	Таблица1_2	Таблица1_3	1	12	#ff000000	1	1	1
+FunctionCurve	0,НелинейноеПриближение1,x,32,640	500			0	1	#ffff0000	0	1	0	0	#ff000000	#ffa0a0a4	0	#ff000000	0	1	16	64		2	0	8804160	24576	1
+<formula>
+1.114284321*(x/640)^2.150900363
+</formula>
+scale	0	-0.5	2.5	0	8	5	0	0
+scale	1	-0.5	2.5	0	8	5	0	0
+scale	2	0	700	0	8	5	0	0
+scale	3	0	700	0	8	5	0	0
+LabelsFormat	0	4	0	4	0	4	0	4	
+AxisType	0	0	0	0	
+MajorTicks	1	1	1	1	
+MinorTicks	1	1	1	1	
+TicksLength	5	9
+DrawAxesBackbone	1
+AxesLineWidth	1
+LabelsRotation	0	0
+<legend>	17.4590802805924	2.34140969162996	.AppleSystemUIFont	16	50	0	0	0	#ff000000	1	0	#00ffffff	0	cтепенная аппроксимация	1,1143*(n/640)^2,1509</legend>
+</graph>
+</multiLayer>
+<multiLayer>
+График2	1	1	воскресенье, 27 декабря 2026 г. 16:34:44 MSK
+geometry	maximized	active
+WindowLabel		2
+Margins	5	5	5	5
+Spacing	5	5
+LayerCanvasSize	1346	409
+Alignement	0	0
+<graph>
+ggeometry	6	4	1375	382
+PlotTitle	терпеливая<br>	#ff000000	4
+<Antialiasing>1</Antialiasing>
+Background	#ffffffff	255
+Margin	0
+Border	0	#d8000000
+grid	0	0	0	0	#ff0000ff	0	0	#ffa0a0a4	2	0	#ff0000ff	0	0	#ffa0a0a4	2	0	0	0	2	0
+EnabledAxes	1	0	1	0	
+AxesTitles	количество домов	время сортировки в мс			
+AxesTitleColors	#ff000000	#ff000000	#ff000000	#ff000000	
+AxesTitleAlignment	4	4	4	4
+TitleFont	.AppleSystemUIFont	17	75	0	0	0
+ScaleFont0	.AppleSystemUIFont	14	75	0	0	0
+ScaleFont1	.AppleSystemUIFont	14	75	0	0	0
+ScaleFont2	.AppleSystemUIFont	14	75	0	0	0
+ScaleFont3	.AppleSystemUIFont	14	75	0	0	0
+AxisFont0	.AppleSystemUIFont	14	50	0	0	0
+AxisFont1	.AppleSystemUIFont	14	50	0	0	0
+AxisFont2	.AppleSystemUIFont	14	50	0	0	0
+AxisFont3	.AppleSystemUIFont	14	50	0	0	0
+EnabledTickLabels	1	1	1	1	
+AxesColors	#ff000000	#ff000000	#ff000000	#ff000000
+AxesNumberColors	#d8000000	#d8000000	#d8000000	#d8000000
+AxesBaseline	0	0	0	0	
+CanvasBackground	#ffffffff	255
+curve	Таблица1_1	Таблица1_4	1	0	#ff000000	0	1	5	1	#ff000000	#ff000000	0	#ff000000	0	1	0	64		2	0	0	29	1
+ErrorBars	1	Таблица1_1	Таблица1_4	Таблица1_5	1	12	#ff000000	1	1	1
+FunctionCurve	0,F1,x,32,640	500			0	1	#ff000000	0	1	0	0	#ff000000	#ffa0a0a4	0	#ff000000	0	1	16	64		2	0	8702528	24576	1
+<formula>
+10.561075419*(x/640)^2.607257492
+</formula>
+scale	0	0	20	0	6	5	0	0
+scale	1	0	20	0	8	5	0	0
+scale	2	0	700	0	8	5	0	0
+scale	3	0	700	0	8	5	0	0
+LabelsFormat	0	4	0	4	0	4	0	4	
+AxisType	0	0	0	0	
+MajorTicks	1	1	1	1	
+MinorTicks	1	1	1	1	
+TicksLength	5	9
+DrawAxesBackbone	1
+AxesLineWidth	1
+LabelsRotation	0	0
+<legend>	5.33536585365854	19.4405594405594	.AppleSystemUIFont	19	50	0	0	0	#ff000000	1	0	#00ffffff	0	cтепенная аппроксимация	10,5611*(n/640)^2,6073</legend>
+<text>	10.6707317073171	18.6013986013986	.AppleSystemUIFont	13	50	0	0	0	#ff000000	0	0	#ff000000	255	</text>
+<text>	10.6707317073171	18.6013986013986	.AppleSystemUIFont	13	50	0	0	0	#ff000000	0	0	#ff000000	255	</text>
+<text>	10.6707317073171	18.6013986013986	.AppleSystemUIFont	13	50	0	0	0	#ff000000	0	0	#ff000000	255	</text>
+<text>	10.6707317073171	18.6013986013986	.AppleSystemUIFont	13	50	0	0	0	#ff000000	0	0	#ff000000	255	</text>
+<text>	10.6707317073171	18.6013986013986	.AppleSystemUIFont	13	50	0	0	0	#ff000000	0	0	#ff000000	255	</text>
+<text>	10.6707317073171	18.6013986013986	.AppleSystemUIFont	13	50	0	0	0	#ff000000	0	0	#ff000000	255	</text>
+</graph>
+</multiLayer>
+<multiLayer>
+График3	1	1	воскресенье, 27 декабря 2026 г. 16:42:37 MSK
+geometry	392	411	196	28	minimized	
+WindowLabel		2
+Margins	5	5	5	5
+Spacing	5	5
+LayerCanvasSize	1346	409
+Alignement	0	0
+<graph>
+ggeometry	1	3	395	247
+PlotTitle	оба сравнения времени работы сортировок	#ff000000	4
+<Antialiasing>1</Antialiasing>
+Background	#ffffffff	255
+Margin	0
+Border	0	#d8000000
+grid	0	0	0	0	#ff0000ff	0	0	#ffa0a0a4	2	0	#ff0000ff	0	0	#ffa0a0a4	2	0	0	0	2	0
+EnabledAxes	1	0	1	0	
+AxesTitles	количество домов	время сортировки в мс			
+AxesTitleColors	#ff000000	#ff000000	#ff000000	#ff000000	
+AxesTitleAlignment	4	4	4	4
+TitleFont	.AppleSystemUIFont	15	75	0	0	0
+ScaleFont0	.AppleSystemUIFont	13	75	0	0	0
+ScaleFont1	.AppleSystemUIFont	13	75	0	0	0
+ScaleFont2	.AppleSystemUIFont	13	75	0	0	0
+ScaleFont3	.AppleSystemUIFont	13	75	0	0	0
+AxisFont0	.AppleSystemUIFont	13	50	0	0	0
+AxisFont1	.AppleSystemUIFont	13	50	0	0	0
+AxisFont2	.AppleSystemUIFont	13	50	0	0	0
+AxisFont3	.AppleSystemUIFont	13	50	0	0	0
+EnabledTickLabels	1	1	1	1	
+AxesColors	#ff000000	#ff000000	#ff000000	#ff000000
+AxesNumberColors	#d8000000	#d8000000	#d8000000	#d8000000
+AxesBaseline	0	0	0	0	
+CanvasBackground	#ffffffff	255
+curve	Таблица1_1	Таблица1_2	1	0	#ff000000	0	1	7	1	#ff000000	#ff000000	0	#ff000000	0	1	0	64		2	0	0	29	1
+curve	Таблица1_1	Таблица1_4	1	0	#ffff0000	0	1	7	2	#ffff0000	#ffff0000	0	#ff000000	0	1	0	64		2	0	0	29	1
+ErrorBars	1	Таблица1_1	Таблица1_2	Таблица1_3	1	8	#ff000000	1	1	1
+ErrorBars	1	Таблица1_1	Таблица1_4	Таблица1_5	1	8	#ffff0000	1	1	1
+FunctionCurve	0,F1,x,32,640	500			0	1	#ff000000	0	1	0	0	#ff000000	#ffa0a0a4	0	#ff000000	0	1	16	64		2	0	8891904	24576	1
+<formula>
+1.114284321*(x/640)^2.150900363
+</formula>
+FunctionCurve	0,F2,x,32,640	500			0	1	#ffa30b27	0	1	0	0	#ff000000	#ffa0a0a4	0	#ff000000	0	1	16	64		2	0	9334048	24576	1
+<formula>
+10.561075419*(x/640)^2.607257492
+</formula>
+scale	0	0.001	100	0	7	5	1	0
+scale	1	0.001	100	0	8	5	1	0
+scale	2	10	1000	0	8	5	1	0
+scale	3	10	1000	0	8	5	1	0
+LabelsFormat	0	4	0	4	0	4	0	4	
+AxisType	0	0	0	0	
+MajorTicks	1	1	1	1	
+MinorTicks	1	1	1	1	
+TicksLength	5	9
+DrawAxesBackbone	1
+AxesLineWidth	1
+LabelsRotation	0	0
+<legend>	10.6389491754553	64.2232542222937	.AppleSystemUIFont	7	50	0	0	0	#ff000000	1	0	#00ffffff	0	\c{1} шелла	\c{2} терпеливая	\c{5} 1,1143*(n/640)^2,1509	\c{6} 10,5611*(n/640)^2,6073	</legend>
+</graph>
+</multiLayer>
+<log>
+[воскресенье, 27 декабря 2026 г. 16:30:00 MSK	График: ''График1'']
+Нелинейный приближение по набору данных: Таблица1_2, используя функцию: a*(x/640)^b
+Ошибки погрешности Y: Неизвестный
+Масштабированный Левенберг-Макуардт алгоритм с допустимым отклонением = 0,0001
+От значения по x = 32 до значения по x = 640
+a  = 3,39556020602534 +/- 0,14354474775078
+b  = 3,32490818805062 +/- 0,250696321136222
+--------------------------------------------------------------------------------------
+Chi^2 = 0,69222120544649
+R^2 = 0,981250941058896
+---------------------------------------------------------------------------------------
+Итераций = 2
+Состояние = success
+---------------------------------------------------------------------------------------
+[воскресенье, 27 декабря 2026 г. 16:38:13 MSK	График: ''График2'']
+Нелинейный приближение по набору данных: Таблица1_4, используя функцию: a*(x/640)^b
+Ошибки погрешности Y: Неизвестный
+Масштабированный Левенберг-Макуардт алгоритм с допустимым отклонением = 0,0001
+От значения по x = 32 до значения по x = 640
+a  = 29,8596867282137 +/- 0,136275836474282
+b  = 3,79843257406654 +/- 0,0307518422699438
+--------------------------------------------------------------------------------------
+Chi^2 = 0,578321612390012
+R^2 = 0,999773100818677
+---------------------------------------------------------------------------------------
+Итераций = 1
+Состояние = success
+---------------------------------------------------------------------------------------
+[воскресенье, 27 декабря 2026 г. 16:46:07 MSK	График: ''График3'']
+Нелинейный приближение по набору данных: Таблица1_2, используя функцию: a*(x/640)^b
+Ошибки погрешности Y: Неизвестный
+Масштабированный Левенберг-Макуардт алгоритм с допустимым отклонением = 0,0001
+От значения по x = 32 до значения по x = 640
+a  = 3,39556020602534 +/- 0,14354474775078
+b  = 3,32490818805062 +/- 0,250696321136222
+--------------------------------------------------------------------------------------
+Chi^2 = 0,69222120544649
+R^2 = 0,981250941058896
+---------------------------------------------------------------------------------------
+Итераций = 2
+Состояние = success
+---------------------------------------------------------------------------------------
+[воскресенье, 27 декабря 2026 г. 16:47:15 MSK	График: ''График3'']
+Нелинейный приближение по набору данных: Таблица1_2, используя функцию: a*(x/640)^b
+Ошибки погрешности Y: Неизвестный
+Масштабированный Левенберг-Макуардт алгоритм с допустимым отклонением = 0,0001
+От значения по x = 32 до значения по x = 640
+a  = 3,39556049882586 +/- 0,143544758828936
+b  = 3,32490901652609 +/- 0,250696376282997
+--------------------------------------------------------------------------------------
+Chi^2 = 0,692221205444257
+R^2 = 0,981250941058956
+---------------------------------------------------------------------------------------
+Итераций = 4
+Состояние = success
+---------------------------------------------------------------------------------------
+[воскресенье, 27 декабря 2026 г. 16:53:02 MSK	График: ''График3'']
+Нелинейный приближение по набору данных: Таблица1_4, используя функцию: a*(x/640)^b
+Ошибки погрешности Y: Неизвестный
+Масштабированный Левенберг-Макуардт алгоритм с допустимым отклонением = 0,0001
+От значения по x = 32 до значения по x = 640
+a  = 29,8596867282137 +/- 0,136275836474282
+b  = 3,79843257406654 +/- 0,0307518422699438
+--------------------------------------------------------------------------------------
+Chi^2 = 0,578321612390012
+R^2 = 0,999773100818677
+---------------------------------------------------------------------------------------
+Итераций = 1
+Состояние = success
+---------------------------------------------------------------------------------------
+[воскресенье, 27 декабря 2026 г. 19:52:51 MSK	График: ''График1'']
+Нелинейный приближение по набору данных: Таблица1_2, используя функцию: a*(x/640)^b
+Ошибки погрешности Y: Произвольный набор данных: Таблица1_2
+Масштабированный Левенберг-Макуардт алгоритм с допустимым отклонением = 0,0001
+От значения по x = 32 до значения по x = 640
+a  = 3 +/- 0,0026481640959782
+b  = 3 +/- 0,0163379294541038
+--------------------------------------------------------------------------------------
+Chi^2 = 2,21658437827298
+R^2 = 0,870123928511456
+---------------------------------------------------------------------------------------
+Итераций = 0
+Состояние = iteration is not making progress towards solution
+---------------------------------------------------------------------------------------
+[воскресенье, 27 декабря 2026 г. 19:56:46 MSK	График: ''График1'']
+Нелинейный приближение по набору данных: Таблица1_2, используя функцию: a*(x/640)^b
+Ошибки погрешности Y: Произвольный набор данных: Таблица1_1
+Масштабированный Левенберг-Макуардт алгоритм с допустимым отклонением = 1e-06
+От значения по x = 32 до значения по x = 640
+a  = 2,55846561442501 +/- 22,2720707257495
+b  = 2,80315061477656 +/- 88,0818631934597
+--------------------------------------------------------------------------------------
+Chi^2 = 6,42400885061423e-06
+R^2 = 0,941927399746387
+---------------------------------------------------------------------------------------
+Итераций = 15
+Состояние = success
+---------------------------------------------------------------------------------------
+[воскресенье, 27 декабря 2026 г. 20:23:23 MSK	График: ''График1'']
+Нелинейный приближение по набору данных: Таблица1_2, используя функцию: a*(x/640)^b
+Ошибки погрешности Y: Произвольный набор данных: Таблица1_2
+Масштабированный Левенберг-Макуардт алгоритм с допустимым отклонением = 1e-06
+От значения по x = 32 до значения по x = 640
+a  = 2,4600947228494 +/- 0,00258299835211783
+b  = 2,75989022676623 +/- 0,017998347496808
+--------------------------------------------------------------------------------------
+Chi^2 = 2,05995179664261
+R^2 = 0,879301483207168
+---------------------------------------------------------------------------------------
+Итераций = 5
+Состояние = success
+---------------------------------------------------------------------------------------
+[воскресенье, 27 декабря 2026 г. 20:30:43 MSK	График: ''График2'']
+Нелинейный приближение по набору данных: Таблица1_4, используя функцию: a*(x/640)^b
+Ошибки погрешности Y: Произвольный набор данных: Таблица1_4
+Масштабированный Левенберг-Макуардт алгоритм с допустимым отклонением = 1e-06
+От значения по x = 32 до значения по x = 640
+a  = 22 +/- 0,00677575289990119
+b  = 3,28 +/- 0,00730355137607373
+--------------------------------------------------------------------------------------
+Chi^2 = 2,03302626460731
+R^2 = 0,885567915632149
+---------------------------------------------------------------------------------------
+Итераций = 0
+Состояние = iteration is not making progress towards solution
+---------------------------------------------------------------------------------------
+</log>
